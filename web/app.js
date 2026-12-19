@@ -1443,18 +1443,23 @@
    * ─────────────────────────────────────────────────────────────────────────── */
 
   function greatoneSpeciesNames() {
+    var goList = (state.greatone && state.greatone.go_species) || [];
+    var allow = Object.create(null);
+    for (var g = 0; g < goList.length; g++) allow[goList[g]] = true;
     var names = [];
     var seen = Object.create(null);
     if (state.species) {
       for (var i = 0; i < state.species.length; i++) {
-        if (!seen[state.species[i].name]) {
-          seen[state.species[i].name] = true;
-          names.push(state.species[i].name);
+        var n = state.species[i].name;
+        if (goList.length && !allow[n]) continue;   // only species that can be a GO here
+        if (!seen[n]) {
+          seen[n] = true;
+          names.push(n);
         }
       }
     }
     var active = state.greatone && state.greatone.active;
-    if (active && !seen[active]) names.push(active);
+    if (active && !seen[active] && !goList.length) names.push(active);
     return names;
   }
 
@@ -1484,8 +1489,39 @@
     els.goSince.textContent = String(counters.since_go || 0);
     els.goCount.textContent = String(counters.count || 0);
     els.goTotal.textContent = String(counters.go_total || 0);
+
+    /* grade badges, like KillFarm: how many bronze/silver/gold/diamond/GO harvested */
+    var grades = counters.grades || {};
+    var order = ["great", "diamond", "gold", "silver", "bronze", "none"];
+    var labels = {
+      great: t("Great One"), diamond: t("Diamond"), gold: t("Gold"),
+      silver: t("Silver"), bronze: t("Bronze"), none: t("None")
+    };
+    els.goGrades.textContent = "";
+    for (var gi = 0; gi < order.length; gi++) {
+      var key = order[gi];
+      var chip = document.createElement("span");
+      chip.className = "go-grade";
+      chip.dataset.medal = key;
+      chip.title = labels[key];
+      var glyph = document.createElement("i");
+      glyph.className = "glyph";
+      glyph.dataset.medal = key;
+      glyph.setAttribute("aria-hidden", "true");
+      chip.appendChild(glyph);
+      chip.appendChild(document.createTextNode(String(grades[key] || 0)));
+      if (!(grades[key] > 0)) chip.classList.add("is-zero");
+      els.goGrades.appendChild(chip);
+    }
+    /* a Great One just fell: the streak is at 0 and there is at least one */
+    var flash = counters.since_go === 0 && (counters.go_total || 0) > 0;
+    if (els.goCard) els.goCard.classList.toggle("is-go", flash);
+    if (els.goBadge) els.goBadge.hidden = !flash;
+
     var hint = "";
-    if (!data.active) {
+    if (!names.length) {
+      hint = t("No species can be a Great One on this reserve.");
+    } else if (!data.active) {
       hint = t("Pick a species and the harvests are counted from your save.");
     } else if (data.go_ceiling) {
       hint = t("A harvest above {score} is detected as a Great One.",
@@ -1498,9 +1534,24 @@
   }
 
   function loadGreatOne() {
-    return fetchJson("/api/greatone")
+    var reserve = state.reserve && state.reserve.index != null ? state.reserve.index : "";
+    var url = "/api/greatone" + (reserve !== "" ? "?reserve=" + encodeURIComponent(reserve) : "");
+    return fetchJson(url)
       .then(function (payload) {
         state.greatone = payload;
+        var goList = (payload && payload.go_species) || [];
+        var names = greatoneSpeciesNames();
+        /* the chosen species is not a Great One target on this reserve: move to one */
+        if (names.length && (!payload.active || names.indexOf(payload.active) < 0)) {
+          return postJson("/api/greatone", { action: "start", species: names[0] })
+            .then(function (next) {
+              next.go_species = goList;
+              next.reserve = payload.reserve;
+              state.greatone = next;
+              paintGreatOne();
+            })
+            .catch(function () { paintGreatOne(); });
+        }
         paintGreatOne();
       })
       .catch(function () {
@@ -2693,6 +2744,9 @@
     els.goMark = $("goMark");
     els.goUndo = $("goUndo");
     els.goHint = $("goHint");
+    els.goGrades = $("goGrades");
+    els.goCard = $("goCard");
+    els.goBadge = $("goBadge");
     els.legend = $("legend");
 
     els.hourSlider = $("hourSlider");

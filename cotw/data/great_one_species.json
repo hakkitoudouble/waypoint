@@ -1,0 +1,108 @@
+{
+ "_meta": {
+  "note": "reserve index -> species that can be a Great One (Fabled) on that reserve",
+  "source": "KillFarm Lite 2.2 data/especes.json (fabled per species per reserve)",
+  "species": 15
+ },
+ "reserves": {
+  "0": [
+   "Fallow Deer",
+   "Pheasant",
+   "Red Deer",
+   "Red Fox",
+   "Roe Deer",
+   "Wild Boar"
+  ],
+  "8": [
+   "Pheasant",
+   "Red Deer",
+   "Roe Deer",
+   "Wild Boar"
+  ],
+  "11": [
+   "Mule Deer",
+   "Pheasant",
+   "Whitetail Deer"
+  ],
+  "14": [
+   "Black Bear",
+   "Moose",
+   "Pheasant",
+   "Red Fox",
+   "Whitetail Deer"
+  ],
+  "18": [
+   "Pheasant",
+   "Red Fox"
+  ],
+  "19": [
+   "Black Bear",
+   "Grey Wolf",
+   "Moose",
+   "Mule Deer",
+   "Pheasant",
+   "Whitetail Deer"
+  ],
+  "20": [
+   "Fallow Deer",
+   "Pheasant",
+   "Red Deer",
+   "Red Fox",
+   "Roe Deer",
+   "Wild Boar"
+  ],
+  "6": [
+   "Grey Wolf",
+   "Moose",
+   "Red Fox"
+  ],
+  "16": [
+   "Fallow Deer",
+   "Red Deer",
+   "Red Fox"
+  ],
+  "10": [
+   "Fallow Deer",
+   "Red Deer"
+  ],
+  "22": [
+   "Fallow Deer",
+   "Scimitar Horned Oryx",
+   "Whitetail Deer"
+  ],
+  "2": [
+   "Grey Wolf",
+   "Moose",
+   "Wild Boar"
+  ],
+  "4": [
+   "Mule Deer",
+   "Red Deer"
+  ],
+  "1": [
+   "Black Bear",
+   "Moose",
+   "Whitetail Deer"
+  ],
+  "12": [
+   "Black Bear",
+   "Whitetail Deer"
+  ],
+  "13": [
+   "Moose",
+   "Whitetail Deer"
+  ],
+  "21": [
+   "Jaguar",
+   "Taruca",
+   "Whitetail Deer"
+  ],
+  "9": [
+   "Black Bear",
+   "Mule Deer"
+  ],
+  "17": [
+   "Tahr"
+  ]
+ }
+}

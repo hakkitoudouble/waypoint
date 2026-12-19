@@ -262,8 +262,11 @@ async function main() {
     species: {
       "Red Deer": { count: 7, since_go: 3, go_total: 1, last_go: 4, go_ceiling: 289.5 },
     },
-    counters: { count: 7, since_go: 3, go_total: 1, last_go: 4 },
+    counters: { count: 7, since_go: 3, go_total: 1, last_go: 4,
+                grades: { great: 1, diamond: 2, gold: 2, silver: 1, bronze: 1, none: 0 } },
     go_ceiling: 289.5,
+    reserve: 16,
+    go_species: ["Red Deer", "Fallow Deer", "Red Fox"],
   };
   window.fetch = (url) => {
     const target = String(url);
@@ -664,6 +667,13 @@ async function main() {
         + `count=${doc.getElementById("goCount").textContent} `
         + `total=${doc.getElementById("goTotal").textContent} `
         + `species=${doc.getElementById("goSpecies").value}`,
+    ],
+    [
+      "the species picker only lists Great One species of the reserve",
+      doc.getElementById("goSpecies").options.length === 3
+        && doc.getElementById("goGrades").children.length === 6,
+      `options=${doc.getElementById("goSpecies").options.length} `
+        + `grades=${doc.getElementById("goGrades").children.length}`,
     ],
     /* --- the live layer must be anchored on the reserve the game is in ------ */
     [

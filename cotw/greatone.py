@@ -26,6 +26,9 @@ from . import paths
 
 STATE_FILE = "greatone.json"
 THRESHOLDS_FILE = "medal_thresholds.json"
+GO_SPECIES_FILE = "great_one_species.json"
+#: the grades shown as badges under the counter (KillFarm shows the same six)
+GRADES = ("none", "bronze", "silver", "gold", "diamond", "great")
 #: how many harvest keys and undo events to remember per species
 SEEN_LIMIT = 200
 EVENT_LIMIT = 200
@@ -39,6 +42,37 @@ def _thresholds() -> dict[str, dict[str, Any]]:
         return {}
     return {name: entry for name, entry in raw.items()
             if isinstance(entry, dict) and "diamond" in entry}
+
+
+def go_species(reserve: int | None) -> list[str]:
+    """The species that can be a Great One (Fabled) on this reserve."""
+    if reserve is None:
+        return []
+    path = paths.resource_dir("cotw/data") / GO_SPECIES_FILE
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    reserves = raw.get("reserves") if isinstance(raw, dict) else None
+    if not isinstance(reserves, dict):
+        return []
+    names = reserves.get(str(int(reserve)))
+    return [str(name) for name in names] if isinstance(names, list) else []
+
+
+def grade_of(species: str, score: float | None) -> str:
+    """The grade (badge) of a harvest, from the species' thresholds."""
+    if score is None:
+        return "none"
+    entry = _thresholds().get(species) or {}
+    ceiling = entry.get("diamond_max")
+    if isinstance(ceiling, (int, float)) and float(score) > float(ceiling):
+        return "great"
+    for name in ("diamond", "gold", "silver", "bronze"):
+        value = entry.get(name)
+        if isinstance(value, (int, float)) and float(score) >= float(value):
+            return name
+    return "none"
 
 
 def go_ceiling(species: str) -> float | None:
@@ -62,6 +96,7 @@ def harvest_key(entry: harvest_module.Harvest) -> str:
 
 def _empty_entry() -> dict[str, Any]:
     return {"count": 0, "since_go": 0, "go_total": 0, "last_go": None,
+            "grades": {name: 0 for name in GRADES},
             "seen": [], "events": []}
 
 
@@ -141,12 +176,14 @@ class GreatOneCounter:
         bucket = self.entry(name)
         bucket["count"] += 1
         bucket["since_go"] += 1
+        grade = grade_of(name, score)
+        bucket["grades"][grade] = bucket["grades"].get(grade, 0) + 1
         if key and key not in bucket["seen"]:
             bucket["seen"].append(key)
         if score is not None and is_great(name, score):
             event = self._apply_go(bucket, key, bucket["since_go"] - 1)
         else:
-            event = {"kind": "kill", "key": key}
+            event = {"kind": "kill", "key": key, "grade": grade}
         bucket["events"].append(event)
         del bucket["events"][:-EVENT_LIMIT]
         del bucket["seen"][:-SEEN_LIMIT]
@@ -200,6 +237,9 @@ class GreatOneCounter:
         if not bucket["events"]:
             return self.state()
         event = bucket["events"].pop()
+        grade = event.get("grade")
+        if grade and bucket.get("grades", {}).get(grade):
+            bucket["grades"][grade] = max(0, bucket["grades"][grade] - 1)
         if event.get("kind") == "great":
             bucket["go_total"] = max(0, bucket["go_total"] - 1)
             bucket["since_go"] = max(0, int(event.get("prev_since", bucket["since_go"])))
@@ -242,10 +282,12 @@ class GreatOneCounter:
             bucket["seen"].append(key)
             bucket["count"] += 1
             bucket["since_go"] += 1
+            grade = grade_of(name, entry.score)
+            bucket["grades"][grade] = bucket["grades"].get(grade, 0) + 1
             if is_great(name, entry.score):
                 bucket["events"].append(self._apply_go(bucket, key, bucket["since_go"] - 1))
             else:
-                bucket["events"].append({"kind": "kill", "key": key})
+                bucket["events"].append({"kind": "kill", "key": key, "grade": grade})
             changed = True
         if changed:
             del bucket["events"][:-EVENT_LIMIT]

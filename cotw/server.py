@@ -254,7 +254,18 @@ class Handler(BaseHTTPRequestHandler):
                 counter = self._greatone_counter()
                 if directory is not None:
                     counter.sync(directory)
-                self._send_json(counter.state())
+                state = counter.state()
+                # only the species that can be a Great One on the reserve being viewed
+                from . import greatone as go_module
+
+                wanted = query.get("reserve", [None])[0]
+                try:
+                    index = int(wanted) if wanted not in (None, "") else None
+                except ValueError:
+                    index = None
+                state["go_species"] = go_module.go_species(index)
+                state["reserve"] = index
+                self._send_json(state)
                 return
             if route == "/api/radar":
                 self._send_json(self._radar_snapshot(query))

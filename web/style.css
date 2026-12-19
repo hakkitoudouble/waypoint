@@ -2528,3 +2528,39 @@ html.i18n-pending body {
 .go-hint[hidden] {
   display: none;
 }
+
+/* Great One counter: grade chips + "GREAT ONE !" badge (KillFarm-style card) */
+.go-grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.66rem;
+  color: var(--dim);
+}
+
+.go-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.go-grade.is-zero {
+  opacity: 0.35;
+}
+
+.go-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffd25e, #e6a417);
+}
+
+.go-card.is-go {
+  border-color: #e6a417;
+  box-shadow: 0 0 0 1px rgba(230, 164, 23, 0.35), 0 0 18px rgba(230, 164, 23, 0.18);
+}

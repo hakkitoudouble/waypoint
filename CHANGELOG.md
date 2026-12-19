@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.4 — 2026-12-19
+
+### Changed
+
+- **Great One counter: only the species that can be a Great One on the reserve being
+  viewed.** The picker is filled from `cotw/data/great_one_species.json` (reserve → Fabled
+  species, taken from KillFarm Lite 2.2), intersected with the reserve's roster; the
+  counter switches to a valid species automatically when the reserve changes. Example:
+  Texas → Fallow Deer, Scimitar Horned Oryx, Whitetail Deer.
+- The counter card got the KillFarm look: a badge row (Great One / Diamond / Gold /
+  Silver / Bronze / None counts per harvest grade computed from the score), a "Great One
+  detected" badge and an accent border when the streak just reset.
+- `/api/greatone?reserve=N` returns `go_species` for that reserve.
+
 ## 1.0.3 — 2026-12-08
 
 ### Added

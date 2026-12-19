@@ -254,6 +254,9 @@
         "Pas de plafond diamant connu pour cette espèce : marque le Great One à la main.",
       "The counters are unavailable.": "Les compteurs sont indisponibles.",
       "That action failed.": "Cette action a échoué.",
+      "No species can be a Great One on this reserve.":
+        "Aucune espèce ne peut être un Great One sur cette réserve.",
+      "Great One detected": "Great One détecté !",
       "No need zones found": "Aucune zone de besoin trouvée",
       "Discover food, water and rest spots in game, then scan again.":
         "Découvrez des zones de nourriture, d'eau et de repos en jeu, puis relancez un scan.",

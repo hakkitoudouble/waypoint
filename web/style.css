@@ -1236,6 +1236,24 @@ img { display: block; }
   letter-spacing: 0.005em;
 }
 .list-hint { font-size: 0.66rem; color: var(--faint); white-space: nowrap; }
+.list-tools { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+/* one-click way back to the whole reserve, only shown when filters hide most of it */
+.list-showall {
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--accent-line);
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.64rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.list-showall:hover { border-color: var(--accent); color: var(--accent-2); background: var(--accent-soft); }
+.list-showall[hidden] { display: none; }
 
 .sortbar {
   display: flex;
@@ -2421,20 +2439,38 @@ html.i18n-pending body {
 
 /* ==========================================================================
    Great One counter
-   A small card above the animal list: species picker, the streak since the last
-   Great One, the two totals, and the four actions.
+   A KillFarm-style card above the animal list: golden accents, the species
+   being farmed, the big streak since the last Great One, the two totals, one
+   badge per grade tier, and the four actions. Behaviour lives in
+   paintGreatOne() / bindGreatOne().
    ========================================================================== */
 
 .go-card {
+  position: relative;
   margin: 0 0 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
+  padding: 11px 12px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background:
+    radial-gradient(130% 90% at 0% 0%, var(--accent-soft), transparent 58%),
+    linear-gradient(180deg, var(--surface-3), var(--surface-2));
+  box-shadow: var(--shadow-panel);
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex: 0 0 auto;
+  overflow: hidden;
+}
+
+/* the thin golden rule along the top edge */
+.go-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent-2) 50%,
+                              var(--accent) 70%, transparent);
+  opacity: 0.75;
 }
 
 .go-head {
@@ -2442,86 +2478,225 @@ html.i18n-pending body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 20px;
 }
 
 .go-title {
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--dim);
+  white-space: nowrap;
 }
 
-.go-head select {
-  max-width: 58%;
-  min-width: 0;
-  height: 26px;
-  padding: 0 6px;
-  border-radius: 6px;
+/* golden fabled star, same silhouette as the great-one glyph */
+.go-star {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  background: linear-gradient(160deg, var(--accent-2), var(--accent));
+  clip-path: polygon(50% 0%, 63.8% 26.2%, 93.3% 25%, 77.5% 50%, 93.3% 75%, 63.8% 73.8%,
+                     50% 100%, 36.2% 73.8%, 6.7% 75%, 22.5% 50%, 6.7% 25%, 36.2% 26.2%);
+  filter: drop-shadow(0 0 5px rgba(232, 163, 61, 0.55));
+}
+
+.go-card select {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
   border: 1px solid var(--line-2);
   background: var(--surface);
-  color: var(--text);
+  color: var(--accent-2);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
 }
 
-.go-row {
+.go-card select:hover { border-color: var(--accent-line); }
+.go-card select:focus-visible { outline: 1px solid var(--accent-line); outline-offset: 1px; }
+.go-card select:disabled { opacity: 0.5; cursor: default; }
+
+.go-hero {
   display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
 }
 
-.go-big {
+.go-streak {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 10px 6px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--accent-soft), transparent 85%);
 }
 
-.go-big b {
-  font-size: 1.5rem;
+.go-streak b {
+  font-family: var(--mono);
+  font-size: 1.85rem;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px var(--accent-line);
 }
 
-.go-big small,
-.go-stat span {
-  font-size: 0.62rem;
-  color: var(--faint);
+.go-streak small {
+  font-size: 0.6rem;
+  line-height: 1.2;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.go-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
 }
 
 .go-stat {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .go-stat b {
-  font-size: 0.82rem;
+  min-width: 1.2em;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  line-height: 1.1;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+.go-stat span {
+  font-size: 0.6rem;
+  color: var(--faint);
+}
+
+/* Six grade badges in one row, each tinted with its medal colour. */
+.go-grades {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.go-grade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.go-grade[data-medal="great_one"] { color: var(--medal-great-one); border-color: var(--line-2); }
+.go-grade[data-medal="diamond"] { color: var(--medal-diamond); border-color: var(--line-2); }
+.go-grade[data-medal="gold"] { color: var(--medal-gold); border-color: var(--line-2); }
+.go-grade[data-medal="silver"] { color: var(--medal-silver); border-color: var(--line-2); }
+.go-grade[data-medal="bronze"] { color: var(--medal-bronze); border-color: var(--line-2); }
+.go-grade[data-medal="none"] { color: var(--medal-none); }
+
+.go-grade.is-zero {
+  opacity: 0.38;
+}
+
+.go-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 14px var(--accent-line);
+  white-space: nowrap;
+}
+
+.go-badge[hidden] {
+  display: none;
 }
 
 .go-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .go-btn {
-  height: 26px;
-  padding: 0 8px;
-  font-size: 0.68rem;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 0.66rem;
 }
 
+.go-step {
+  min-width: 34px;
+  padding: 0 6px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dim);
+}
+
+.go-step:hover { color: var(--text); }
+
 .go-mark {
+  flex: 1 1 auto;
   color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.go-mark:hover {
+  color: var(--accent-2);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.go-undo {
+  background: transparent;
+  color: var(--dim);
+}
+
+.go-undo:hover {
+  background: var(--surface-3);
+  color: var(--text);
 }
 
 .go-hint {
   margin: 0;
-  font-size: 0.62rem;
-  line-height: 1.4;
+  font-size: 0.6rem;
+  line-height: 1.35;
   color: var(--faint);
 }
 
@@ -2529,38 +2704,12 @@ html.i18n-pending body {
   display: none;
 }
 
-/* Great One counter: grade chips + "GREAT ONE !" badge (KillFarm-style card) */
-.go-grades {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  font-size: 0.66rem;
-  color: var(--dim);
-}
-
-.go-grade {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.go-grade.is-zero {
-  opacity: 0.35;
-}
-
-.go-badge {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #1a1206;
-  background: linear-gradient(180deg, #ffd25e, #e6a417);
-}
-
 .go-card.is-go {
-  border-color: #e6a417;
-  box-shadow: 0 0 0 1px rgba(230, 164, 23, 0.35), 0 0 18px rgba(230, 164, 23, 0.18);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(230, 164, 23, 0.35), 0 0 22px rgba(230, 164, 23, 0.22),
+              var(--shadow-panel);
+}
+
+.go-card.is-go .go-streak b {
+  color: var(--accent-2);
 }

@@ -1096,6 +1096,7 @@
     });
 
     els.btnResetFilters.addEventListener("click", resetFilters);
+    if (els.btnShowAll) els.btnShowAll.addEventListener("click", resetFilters);
     els.btnEmptyClear.addEventListener("click", function () {
       TYPES.forEach(function (zoneType) { state.filters.zoneTypes[zoneType] = true; });
       syncFilterInputs();
@@ -1285,6 +1286,18 @@
     els.listCount.textContent = String(total);
     els.tabAnimalsCount.textContent = String(total);
     renderSpawnBadge();
+    updateListShowAll();
+  }
+
+  /* A filtered list should say so where the user sees it short. The pill only
+     appears when the current filters / search hide at least half of the reserve
+     (or everything), so a deliberate one-species selection is not noisy. */
+  function updateListShowAll() {
+    if (!els.btnShowAll) return;
+    var all = state.animals.length;
+    var shown = state.filtered.length;
+    var hiddenShare = all ? (all - shown) / all : 0;
+    els.btnShowAll.hidden = !(all && (shown === 0 || hiddenShare >= 0.5));
   }
 
   /* ── animals that just spawned ────────────────────────────────────────────
@@ -1493,6 +1506,11 @@
     /* grade badges, like KillFarm: how many bronze/silver/gold/diamond/GO harvested */
     var grades = counters.grades || {};
     var order = ["great", "diamond", "gold", "silver", "bronze", "none"];
+    /* the API says "great", the glyph palette says "great_one" — same tier */
+    var medalKey = {
+      great: "great_one", diamond: "diamond", gold: "gold",
+      silver: "silver", bronze: "bronze", none: "none"
+    };
     var labels = {
       great: t("Great One"), diamond: t("Diamond"), gold: t("Gold"),
       silver: t("Silver"), bronze: t("Bronze"), none: t("None")
@@ -1502,11 +1520,11 @@
       var key = order[gi];
       var chip = document.createElement("span");
       chip.className = "go-grade";
-      chip.dataset.medal = key;
+      chip.dataset.medal = medalKey[key];
       chip.title = labels[key];
       var glyph = document.createElement("i");
       glyph.className = "glyph";
-      glyph.dataset.medal = key;
+      glyph.dataset.medal = medalKey[key];
       glyph.setAttribute("aria-hidden", "true");
       chip.appendChild(glyph);
       chip.appendChild(document.createTextNode(String(grades[key] || 0)));
@@ -1851,23 +1869,19 @@
     return true;
   }
 
-  /* The filter selection is part of "the view", so it survives a reload — and the
-     language switch reloads on purpose. Only the FALSE entries are stored, so a
-     species that shows up in a later scan still arrives ticked. */
+  /* Only the species selection is part of "the view" that survives a reload — and
+     the language switch reloads on purpose. The facets (medal, fur rarity, zone
+     type, sex, the two hide toggles, the search text) are deliberately NOT
+     restored: a medal ticked once (say Diamond only) used to hide every other
+     animal of the reserve on the next launch, with nothing on screen saying the
+     list was filtered. A fresh session now starts on the whole population; the
+     species checkboxes stay the one remembered selection. Only the FALSE entries
+     are honoured, so a species that shows up in a later scan still arrives ticked. */
   function saveFilters() {
     var f = state.filters;
     if (!f) return;
     try {
-      localStorage.setItem(STORE_FILTERS, JSON.stringify({
-        species: f.species,
-        medals: f.medals,
-        furs: f.furs,
-        zoneTypes: f.zoneTypes,
-        gender: f.gender,
-        hideScripted: f.hideScripted,
-        hideGreatOnes: f.hideGreatOnes,
-        search: f.search
-      }));
+      localStorage.setItem(STORE_FILTERS, JSON.stringify({ species: f.species }));
     } catch (e) { /* storage full or blocked: filtering keeps working */ }
   }
 
@@ -1879,17 +1893,11 @@
       saved = null;
     }
     if (!saved || typeof saved !== "object") return filters;
-    ["species", "medals", "furs", "zoneTypes"].forEach(function (kind) {
-      var bag = saved[kind];
-      if (!bag || typeof bag !== "object") return;
-      for (var key in filters[kind]) if (bag[key] === false) filters[kind][key] = false;
-    });
-    if (saved.gender === "male" || saved.gender === "female" || saved.gender === "all") {
-      filters.gender = saved.gender;
-    }
-    filters.hideScripted = saved.hideScripted === true;
-    filters.hideGreatOnes = saved.hideGreatOnes === true;
-    if (typeof saved.search === "string") filters.search = saved.search;
+    /* A legacy entry may still carry medals/furs/… from an older build; those
+       keys are ignored on purpose (see saveFilters) and dropped on the next save. */
+    var bag = saved.species;
+    if (!bag || typeof bag !== "object") return filters;
+    for (var key in filters.species) if (bag[key] === false) filters.species[key] = false;
     return filters;
   }
 
@@ -2759,6 +2767,7 @@
     els.summaryLine = $("summaryLine");
     els.listPanel = $("listPanel");
     els.btnCloseList = $("btnCloseList");
+    els.btnShowAll = $("btnShowAll");
     els.listCount = $("listCount");
     els.listNew = $("listNew");
     els.listNewText = $("listNewText");

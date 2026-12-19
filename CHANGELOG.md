@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.5 — 2026-12-19
+
+### Added
+
+- **The Texas map image.** The reserve map is a tiled texture set in the game archives
+  (`textures/ui/map_reserve_22/zoom2/0..63.ddsc`, AVTX 512×512 BC1 tiles in
+  `game81.arc`); the 64 tiles were composed, cropped and converted to the same
+  black-and-white look as the other maps → `web/assets/maps/MapTexas_bw.png`
+  (1500×1446). `work/extract_avtx.py` does any reserve in one command and
+  `notes/map-extract.md` documents the format (`.tab` index, lookup3 name hashes, AVTX
+  header).
+- **"Show all" pill** in the animal list header when the active filters/search hide at
+  least half of the reserve; one click clears them.
+
+### Fixed
+
+- **Only diamonds in the list.** The filter persistence used to restore every facet
+  (medals, furs, zone types, gender, hide toggles, search) from the previous session: a
+  "Diamond only" ticked once silently hid the rest of the reserve on every later launch.
+  Only the **species** filter is remembered now; the rest starts at "all".
+
+### Changed
+
+- **Great One card, KillFarm-style layout**: gold top rule, full-width species picker,
+  gold-framed hero block with the big streak number, stacked totals, the six grade
+  badges in one row (the top grade now uses the purple Great One glyph instead of the
+  unmapped key), gold "It was a Great One" button, plus a "Great One detected" badge and
+  an accent frame when the streak just reset.
+
 ## 1.0.4 — 2026-12-19
 
 ### Changed

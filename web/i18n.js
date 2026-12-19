@@ -106,6 +106,8 @@
       "Hide scripted animals": "Masquer les animaux scriptés",
       "Hide great ones": "Masquer les Great Ones",
       "Reset all filters": "Réinitialiser les filtres",
+      "Show all": "Tout afficher",
+      "Clear every filter and show all animals": "Effacer tous les filtres et afficher tous les animaux",
 
       /* medals */
       "Great One": "Great One",

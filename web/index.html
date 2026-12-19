@@ -491,33 +491,47 @@
 
       <div class="list-head">
         <h2 class="list-title"><span data-i18n="Animals">Animals</span> <span class="pill" id="listCount">0</span> <span class="list-new" id="listNew" hidden><i class="dot" aria-hidden="true"></i><span id="listNewText"></span></span></h2>
-        <span class="list-hint" data-i18n="scanned population">scanned population</span>
+        <span class="list-tools">
+          <button class="list-showall" id="btnShowAll" type="button" hidden
+                  title="Clear every filter and show all animals"
+                  data-i18n-title="Clear every filter and show all animals"
+                  data-i18n="Show all">Show all</button>
+          <span class="list-hint" data-i18n="scanned population">scanned population</span>
+        </span>
       </div>
 
       <!-- Great One counter: harvested animals of the chosen species, and how many
            since the last Fabled. Counted from the harvest log, persisted server-side. -->
       <div class="go-card" id="goCard">
         <div class="go-head">
-          <span class="go-title" data-i18n="Great One counter">Great One counter</span>
-          <select id="goSpecies" aria-label="Species to count" data-i18n-aria-label="Species to count"></select>
-        </div>
-        <div class="go-row">
-          <span class="go-big"><b id="goSince">0</b><small data-i18n="since the last GO">since the last GO</small></span>
-          <span class="go-stat"><b id="goCount">0</b><span data-i18n="harvested">harvested</span></span>
-          <span class="go-stat"><b id="goTotal">0</b><span data-i18n="Great Ones">Great Ones</span></span>
+          <span class="go-title">
+            <i class="go-star" aria-hidden="true"></i>
+            <span data-i18n="Great One counter">Great One counter</span>
+          </span>
           <span class="go-badge" id="goBadge" hidden data-i18n="Great One detected">Great One detected</span>
+        </div>
+        <select class="go-species" id="goSpecies" aria-label="Species to count" data-i18n-aria-label="Species to count"></select>
+        <div class="go-hero">
+          <div class="go-streak">
+            <b id="goSince">0</b>
+            <small data-i18n="since the last GO">since the last GO</small>
+          </div>
+          <div class="go-meta">
+            <span class="go-stat"><b id="goCount">0</b><span data-i18n="harvested">harvested</span></span>
+            <span class="go-stat"><b id="goTotal">0</b><span data-i18n="Great Ones">Great Ones</span></span>
+          </div>
         </div>
         <div class="go-grades" id="goGrades"></div>
         <div class="go-actions">
-          <button class="btn go-btn" id="goPlus" type="button"
+          <button class="btn go-btn go-step" id="goPlus" type="button"
                   title="Count one more harvest" data-i18n-title="Count one more harvest">+1</button>
-          <button class="btn go-btn" id="goMinus" type="button"
+          <button class="btn go-btn go-step" id="goMinus" type="button"
                   title="Remove one harvest" data-i18n-title="Remove one harvest">−1</button>
           <button class="btn go-btn go-mark" id="goMark" type="button"
                   title="The last harvest was a Great One"
                   data-i18n-title="The last harvest was a Great One"
                   data-i18n="It was a Great One">It was a Great One</button>
-          <button class="btn go-btn" id="goUndo" type="button"
+          <button class="btn go-btn go-undo" id="goUndo" type="button"
                   title="Undo the last action" data-i18n-title="Undo the last action"
                   data-i18n="Undo">Undo</button>
         </div>

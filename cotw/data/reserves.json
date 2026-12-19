@@ -680,6 +680,14 @@
   "game_reserve_id": 22,
   "confidence": "LIKELY",
   "evidence": "animal_population_22 written 2026-12 with 16 species matching the Texas roster of KillFarm Lite 2.2 (MAJ Texas 08/12/2026); slot number read from the file name. Map image not available yet: the UI draws a schematic grid.",
-  "map_meta": {}
+  "map_meta": {
+   "pixel_size": [
+    1500,
+    1446
+   ],
+   "aspect": 1.0373,
+   "source": "textures/ui/map_reserve_22/zoom2 tiles (game81.arc, AVTX BC1) — see notes/map-extract.md",
+   "note": "world box fitted from the player's own need zones, like the other recent reserves"
+  }
  }
 }

@@ -66,9 +66,10 @@ button next to the theme toggle switches, and the choice is remembered.
 * `app.js` resolves its labels once at load time (`TYPE_LABEL`, `MEDAL_LABEL`, …)
   and calls `t("English source")` for anything it builds. A missing entry
   degrades to English, never to a key.
-* Switching **reloads the page** — see `notes/i18n.md`. The filter selection is
+* Switching **reloads the page** — see `notes/i18n.md`. The species selection is
   persisted (`cotw.filters`, only the unchecked entries) so the reload costs
-  nothing.
+  nothing; the medal / fur / zone / sex filters are session-only, so a forgotten
+  facet can never hide the reserve on the next launch.
 * Numbers follow the language: `48,2 kg` / `48.2 kg`, and `scanned 30 Oct` /
   `scanné 30 oct.`.
 * Species and reserve names are **not** translated: they come from the save and

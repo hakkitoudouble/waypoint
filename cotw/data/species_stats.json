@@ -166,11 +166,14 @@
    "field_0x54": 0,
    "name": "Desert Bighorn Sheep",
    "hashes": [
-    "4AEF8190"
+    "4AEF8190",
+    "BE4B71CC"
    ],
    "hashesSeenInSaves": [
-    "4AEF8190"
-   ]
+    "4AEF8190",
+    "BE4B71CC"
+   ],
+   "hashesSeenNote": "alternate code for Desert Bighorn Sheep: weight up to 116 kg, score up to 195.2 (diamond 196.93)"
   },
   {
    "stringId": 31,
@@ -792,11 +795,14 @@
    "field_0x54": 0,
    "name": "Feral Pig",
    "hashes": [
-    "2D774864"
+    "2D774864",
+    "515D01C1"
    ],
    "hashesSeenInSaves": [
-    "2D774864"
-   ]
+    "2D774864",
+    "515D01C1"
+   ],
+   "hashesSeenNote": "alternate code for Feral Pig: weight up to 205 kg, score up to 156.5 (diamond 144.20)"
   },
   {
    "stringId": 62,
@@ -1982,11 +1988,14 @@
    "field_0x54": 0,
    "name": "Whitetail Deer",
    "hashes": [
-    "E53D3987"
+    "E53D3987",
+    "FC491917"
    ],
    "hashesSeenInSaves": [
-    "E53D3987"
-   ]
+    "E53D3987",
+    "FC491917"
+   ],
+   "hashesSeenNote": "alternate code for Whitetail Deer: weight up to 92 kg, score up to 236.8 (diamond 255)"
   },
   {
    "stringId": 128,
@@ -4340,6 +4349,114 @@
     "1EF56EFA"
    ],
    "hashesSeenInSaves": []
+  },
+  {
+   "stringId": null,
+   "icon": "data/Icons/Unknown.png",
+   "maxDifficultyRating": 5,
+   "field_0x14": 0,
+   "field_0x18": 0.0,
+   "triple_0x1C": [
+    108.36,
+    134.77,
+    154.58
+   ],
+   "field_0x28": [
+    0.0,
+    0.0
+   ],
+   "series_0x30": [
+    210.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "field_0x50": 0,
+   "field_0x54": 0,
+   "name": "Scimitar Horned Oryx",
+   "hashes": [
+    "BB3667F2"
+   ],
+   "hashesSeenInSaves": [],
+   "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+   "confidence": "COMMUNITY",
+   "note": "no record in the APS binary (species added 08/12/2026): thresholds and max weight from KillFarm Lite 2.2, stringId/icon unknown"
+  },
+  {
+   "stringId": null,
+   "icon": "data/Icons/Unknown.png",
+   "maxDifficultyRating": 9,
+   "field_0x14": 0,
+   "field_0x18": 0.0,
+   "triple_0x1C": [
+    328.45,
+    409.89,
+    470.98
+   ],
+   "field_0x28": [
+    0.0,
+    0.0
+   ],
+   "series_0x30": [
+    730.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "field_0x50": 0,
+   "field_0x54": 0,
+   "name": "Ankole Watusi",
+   "hashes": [
+    "B1EDAE05"
+   ],
+   "hashesSeenInSaves": [],
+   "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+   "confidence": "COMMUNITY",
+   "note": "no record in the APS binary (species added 08/12/2026): thresholds and max weight from KillFarm Lite 2.2, stringId/icon unknown"
+  },
+  {
+   "stringId": null,
+   "icon": "data/Icons/Unknown.png",
+   "maxDifficultyRating": 5,
+   "field_0x14": 0,
+   "field_0x18": 0.0,
+   "triple_0x1C": [
+    169.2,
+    315.49,
+    425.21
+   ],
+   "field_0x28": [
+    0.0,
+    0.0
+   ],
+   "series_0x30": [
+    214.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "field_0x50": 0,
+   "field_0x54": 0,
+   "name": "Pere David's Deer",
+   "hashes": [
+    "4788FA31"
+   ],
+   "hashesSeenInSaves": [],
+   "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+   "confidence": "COMMUNITY",
+   "note": "no record in the APS binary (species added 08/12/2026): thresholds and max weight from KillFarm Lite 2.2, stringId/icon unknown"
   }
  ]
 }

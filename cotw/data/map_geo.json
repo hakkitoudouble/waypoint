@@ -245,5 +245,18 @@
     ],
     "source": "scanner-table:0xB0040",
     "confidence": "measured"
+  },
+  "22": {
+    "min_x": -12175.16,
+    "max_x": -2980.55,
+    "min_z": 4688.08,
+    "max_z": 13551.69,
+    "flip_z": false,
+    "pixel_size": [
+      1500,
+      1446
+    ],
+    "source": "calibrated: in-game map screenshot (2730x1536) aligned to MapTexas_bw.png; 10 static POIs (outposts/lookouts/combos, Population Scanner 0.1.9 locations.json) + player HUD (-4438.398, 7055.098) matched to their map icons; least-squares similarity, RMS 2.4 px",
+    "confidence": "measured"
   }
 }

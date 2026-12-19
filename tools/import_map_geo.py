@@ -15,11 +15,22 @@ Verify against the player: on reserve 9 the box works out to x[-9780..1002],
 z[-13380..-5191], which puts (-7570.5, -13071.9) at 20.5 % from the left and 3.8 % from
 the top — the top-left corner, exactly where the player reports standing.
 
-Run:  python tools/import_map_geo.py
+The recovered binary is the 1.2.15.1 build from 2026-06-28.  Its table predates the
+2026-12-08 Texas update: entries 22+ are placeholders (0, 0, 2.15) and MUST NOT be
+written.  Reserve 22 was calibrated separately from the game's static POIs; see
+`notes/texas-georef.md`.  A newer build (1.2.16.0-beta, 2026-12-17) exists but was not
+available locally; a new table would need a fresh offset check.
+
+The original Downloads path is gone.  The same 1.2.15.1 build was recovered from the
+Recycle Bin, so the path is searchable; set `APS_EXE` to override, or pass `--exe`.
+
+Run:  python tools/import_map_geo.py [--exe PATH]
 """
 
 from __future__ import annotations
 
+import argparse
+import glob
 import json
 import struct
 import sys
@@ -30,29 +41,63 @@ sys.path.insert(0, str(ROOT))
 
 from cotw import mapgeo, reserves  # noqa: E402
 
-EXE = Path(
+OLD_EXE = Path(
     r"C:\Users\Maelo\Downloads\Animal Population Scanner 41 1.2.15.1 "
     r"2026-06-28T14-37Z aIEulX545\AnimalPopulationScanner\AnimalPopulationScanner.exe"
 )
-TABLE_OFFSET = 0xAE240          # file offset of VA 0xB0040
+RECOVERED_GLOBS = [
+    r"C:\$Recycle.Bin\*\*\AnimalPopulationScanner\AnimalPopulationScanner.exe",
+    r"C:\$Recycle.Bin\*\AnimalPopulationScanner\AnimalPopulationScanner.exe",
+]
+TABLE_OFFSET = 0xAE240          # file offset of VA 0xB0040 (1.2.15.1 build)
 REFERENCE_WIDTH_M = 800.0       # the divisor baked into the scanner's formula
+OLD_TABLE_MAX_INDEX = 21        # 1.2.15.1 knows reserves 0..21; 22+ are placeholders
 
 
-def read_table() -> list[tuple[float, float, float]]:
-    data = EXE.read_bytes()
+def find_exe(explicit: str | None = None) -> Path:
+    import os
+
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit))
+    env = os.environ.get("APS_EXE")
+    if env:
+        candidates.append(Path(env))
+    candidates.append(OLD_EXE)
+    candidates += [Path(p) for pattern in RECOVERED_GLOBS for p in glob.glob(pattern)]
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(
+        "AnimalPopulationScanner.exe (1.2.15.1) not found; pass --exe or set APS_EXE. "
+        "Candidates: " + ", ".join(str(c) for c in candidates))
+
+
+def read_table(exe: Path | None = None) -> list[tuple[float, float, float]]:
+    data = (exe or find_exe()).read_bytes()
     return [struct.unpack_from("<3f", data, TABLE_OFFSET + index * 12) for index in range(24)]
 
 
-def main() -> int:
-    table = read_table()
-    payload = mapgeo.load()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--exe", help="path to the 1.2.15.1 AnimalPopulationScanner.exe")
+    args = parser.parse_args(argv)
+    exe = find_exe(args.exe)
+    print(f"scanner: {exe}")
+    table = read_table(exe)
     written = 0
     print(f"{'idx':<4}{'reserve':<28}{'origin':>20}{'span':>18}{'px/m':>9}{'inside':>8}")
     print("-" * 88)
 
     for index, (origin_x, origin_z, scale) in enumerate(table):
         meta = reserves.lookup(index)
-        if meta.pixel_size is None or scale in (0.0, 1.0):
+        if index > OLD_TABLE_MAX_INDEX:
+            # 1.2.15.1 predates Texas; its 22+ rows are garbage, not georeferences.
+            if index == 22:
+                print(f"{index:<4}{'Texas (not in 1.2.15.1 table)':<28}"
+                      " -> skipped; use notes/texas-georef.md")
+            continue
+        if meta.pixel_size is None or not (0.0 < scale < 1.0):
             continue
         width, height = meta.pixel_size
         ppm = width * scale / REFERENCE_WIDTH_M

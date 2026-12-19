@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.6 — 2026-12-19
+
+### Fixed
+
+- **Texas map framing.** Reserve 22 had no measured georeference (the scanner table it
+  came from predates the Texas update), so the map fell back to a box fitted to the
+  player's own need zones — the player's marker landed at the edge instead of where they
+  really stand. The box is now measured: the in-game map screenshot was aligned to
+  `MapTexas_bw.png` from the lake outlines, and ten static POIs (outposts, lookouts,
+  combos; Population Scanner 0.1.9 `locations.json`, a post-Texas release) plus the
+  player's HUD position were matched to their map icons (least-squares similarity, RMS
+  2.4 px). Box: x −12175…−2981, z 4688…13552 — the player at (−4438, 7055) now sits at
+  84 % from the left and 26 % from the top, matching the in-game map.
+  `tools/import_map_geo.py` refuses to overwrite reserves beyond the table's range;
+  `notes/texas-georef.md` documents the method.
+
 ## 1.0.5 — 2026-12-19
 
 ### Added

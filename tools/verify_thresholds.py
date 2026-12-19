@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "cotw" / "data"
 TARGET = DATA / "medal_thresholds.json"
 KEYS = ("bronze", "silver", "gold", "diamond")
-CONFIDENCES = ("VERIFIED", "LIKELY", "SPECULATIVE")
+CONFIDENCES = ("VERIFIED", "LIKELY", "SPECULATIVE", "COMMUNITY")
 
 errors = []
 warnings = []

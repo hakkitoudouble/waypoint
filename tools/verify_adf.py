@@ -221,7 +221,11 @@ def check_settings():
     # achievements_adf and 0 here, so the *schema* is what this check pins.
     eq(values["AlreadyConverted"], 0, "settings AlreadyConverted")
     data = values["Settings"]
-    eq(len(data), 239, "Settings element count")
+    # The game rewrites settings_adf when it adds options: 239 elements before the
+    # Texas update, 244 after. Pin the schema (array of small ints, known head), not
+    # the exact length of a file the player's game keeps changing.
+    assert 200 <= len(data) <= 400, \
+        "Settings element count is %d, expected a few hundred" % len(data)
     eq(data[:6], [0, 0, 16, 3, 1, 3], "Settings first values")
     assert all(isinstance(v, int) and -1 <= v <= 65536 for v in data), \
         "Settings is not a run of small Int32 values: %r" % (data[:16],)

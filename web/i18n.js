@@ -233,6 +233,27 @@
         "Aucun fichier animal_population_* dans ce dossier, ni dans le dossier qu'il contient.",
       "That folder was refused.": "Ce dossier a été refusé.",
       "Folder accepted — reloading…": "Dossier accepté — rechargement…",
+
+      /* Great One counter */
+      "Great One counter": "Compteur Great One",
+      "Species to count": "Espèce à compter",
+      "since the last GO": "depuis le dernier GO",
+      "harvested": "prélevés",
+      "Great Ones": "Great Ones",
+      "Count one more harvest": "Compter un prélèvement de plus",
+      "Remove one harvest": "Retirer un prélèvement",
+      "The last harvest was a Great One": "Le dernier prélèvement était un Great One",
+      "It was a Great One": "C'était un Great One",
+      "Undo the last action": "Annuler la dernière action",
+      "Undo": "Annuler",
+      "Pick a species and the harvests are counted from your save.":
+        "Choisis une espèce : les prélèvements sont comptés depuis ta sauvegarde.",
+      "A harvest above {score} is detected as a Great One.":
+        "Un prélèvement au-dessus de {score} est détecté comme Great One.",
+      "No diamond ceiling known for this species: mark the Great One by hand.":
+        "Pas de plafond diamant connu pour cette espèce : marque le Great One à la main.",
+      "The counters are unavailable.": "Les compteurs sont indisponibles.",
+      "That action failed.": "Cette action a échoué.",
       "No need zones found": "Aucune zone de besoin trouvée",
       "Discover food, water and rest spots in game, then scan again.":
         "Découvrez des zones de nourriture, d'eau et de repos en jeu, puis relancez un scan.",

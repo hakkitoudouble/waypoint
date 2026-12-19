@@ -257,11 +257,20 @@ async function main() {
 
   /* Every URL the page asked for, so the boot can prove which reserve it followed. */
   window.__fetched = [];
+  const greatonePayload = {
+    active: "Red Deer",
+    species: {
+      "Red Deer": { count: 7, since_go: 3, go_total: 1, last_go: 4, go_ceiling: 289.5 },
+    },
+    counters: { count: 7, since_go: 3, go_total: 1, last_go: 4 },
+    go_ceiling: 289.5,
+  };
   window.fetch = (url) => {
     const target = String(url);
     window.__fetched.push(target);
     let payload = null;
     if (target.includes("/api/ping")) payload = pingPayload;
+    else if (target.includes("/api/greatone")) payload = greatonePayload;
     else if (target.includes("/api/population")) payload = population.json;
     else if (target.includes("/api/needzones")) payload = zones.json;
     else if (target.includes("/api/radar")) payload = radarPayload;
@@ -643,6 +652,18 @@ async function main() {
       NO_SAVE
         ? "panel hidden, or the field / searched list is missing"
         : "panel visible although the server reported a save folder",
+    ],
+    /* --- Great One counter -------------------------------------------------- */
+    [
+      "the Great One counter shows the server's numbers",
+      doc.getElementById("goSince").textContent === "3"
+        && doc.getElementById("goCount").textContent === "7"
+        && doc.getElementById("goTotal").textContent === "1"
+        && doc.getElementById("goSpecies").value === "Red Deer",
+      `got since=${doc.getElementById("goSince").textContent} `
+        + `count=${doc.getElementById("goCount").textContent} `
+        + `total=${doc.getElementById("goTotal").textContent} `
+        + `species=${doc.getElementById("goSpecies").value}`,
     ],
     /* --- the live layer must be anchored on the reserve the game is in ------ */
     [

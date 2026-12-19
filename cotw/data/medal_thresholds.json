@@ -44,7 +44,9 @@
   ],
   "display_name": "American Alligator",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 530.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "American Mink": {
   "bronze": 70.0,
@@ -71,7 +73,9 @@
    "APS binary (triple_0x1C)",
    "TacMaps"
   ],
-  "display_name": "Antelope Jackrabbit"
+  "display_name": "Antelope Jackrabbit",
+  "diamond_max": 6.8,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Axis Deer": {
   "bronze": 31.565,
@@ -85,7 +89,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 250.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Banteng": {
   "bronze": 53.139,
@@ -99,7 +105,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 150.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Barasingha": {
   "bronze": 58.691,
@@ -142,7 +150,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 201.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Bengal Tiger": {
   "bronze": 30.0,
@@ -170,7 +180,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 24.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Black Caiman": {
   "bronze": 180.0,
@@ -198,7 +211,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 125.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Blackbuck": {
   "bronze": 54.534,
@@ -212,7 +227,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 140.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Blacktail Deer": {
   "bronze": 48.172,
@@ -226,7 +243,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 230.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Blue Sheep": {
   "bronze": 42.599,
@@ -254,7 +273,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 40.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Bobcat": {
   "bronze": 15.99,
@@ -268,7 +289,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 29.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Bobwhite Quail": {
   "bronze": 130.0,
@@ -282,7 +305,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 290.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Brown Bear": {
   "bronze": 16.0,
@@ -297,7 +322,9 @@
   ],
   "display_name": "Eurasian Brown Bear",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 30.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Canada Goose": {
   "bronze": 3.2,
@@ -311,7 +338,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 9.2,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Cape Buffalo": {
   "bronze": 51.0,
@@ -325,7 +354,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 162.5,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Capybara": {
   "bronze": 35.0,
@@ -354,7 +385,9 @@
   ],
   "display_name": "Grant Caribou",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 470.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Chamois": {
   "bronze": 23.083,
@@ -368,7 +401,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 65.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Cin Teal": {
   "bronze": 3.0,
@@ -384,7 +419,9 @@
   "note": "Sources agree on Diamond but differ on silver, gold; values above are the APS-binary ones. TacMaps says silver=3, gold=4, diamond=4.62.",
   "display_name": "Cinnamon Teal",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 4.8,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Coll. Peccary": {
   "bronze": 7.0,
@@ -399,7 +436,9 @@
   ],
   "display_name": "Collared Peccary",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 160.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Coyote": {
   "bronze": 33.069,
@@ -413,7 +452,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 60.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Desert Bighorn Sheep": {
   "bronze": 52.462,
@@ -456,7 +497,9 @@
   ],
   "display_name": "Eastern Cottontail Rabbit",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 2.1,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "EG Kangaroo": {
   "bronze": 150.0,
@@ -471,7 +514,9 @@
   ],
   "display_name": "Eastern Gray Kangaroo",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 530.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "EW Turkey": {
   "bronze": 3.0,
@@ -487,7 +532,9 @@
   "note": "Sources agree on Diamond but differ on silver, gold; values above are the APS-binary ones. TacMaps says silver=2.5, gold=3.7, diamond=4.6.",
   "display_name": "Eastern Wild Turkey",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 4.8,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Eu.Teal": {
   "bronze": 300.0,
@@ -502,7 +549,9 @@
   ],
   "display_name": "Eurasian Teal",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 360.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Eu.Wigeon": {
   "bronze": 500.0,
@@ -517,7 +566,9 @@
   ],
   "display_name": "Eurasian Wigeon",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 950.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Eurasian Lynx": {
   "bronze": 15.99,
@@ -531,7 +582,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 29.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Euro Badger": {
   "bronze": 7.0,
@@ -561,7 +614,9 @@
   ],
   "display_name": "European Bison",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 300.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Euro Rabbit": {
   "bronze": 0.9,
@@ -576,7 +631,9 @@
   ],
   "display_name": "European Rabbit",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 2.6,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "European Hare": {
   "bronze": 2.0,
@@ -591,7 +648,9 @@
   ],
   "note": "Sources agree on Diamond but differ on silver; values above are the APS-binary ones. TacMaps says silver=3, gold=5, diamond=6.5.",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 7.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Fallow Deer": {
   "bronze": 63.435,
@@ -605,7 +664,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 275.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Feral Goat": {
   "bronze": 55.369,
@@ -619,7 +681,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 225.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Feral Pig": {
   "bronze": 7.0,
@@ -675,7 +739,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 358.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Goldeneye": {
   "bronze": 600.0,
@@ -690,7 +756,9 @@
   ],
   "display_name": "Common Goldeneye",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 1300.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Gray Fox": {
   "bronze": 3.1,
@@ -732,7 +800,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 110.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Green-Winged Teal": {
   "bronze": 300.0,
@@ -746,7 +816,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 500.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Grey Wolf": {
   "bronze": 30.0,
@@ -761,7 +833,10 @@
   ],
   "display_name": "Gray Wolf",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 40.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Greylag Goose": {
   "bronze": 2.5,
@@ -775,7 +850,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 4.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Grizzly Bear": {
   "bronze": 48.5,
@@ -789,7 +866,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 70.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "H Duck": {
   "bronze": 4.8,
@@ -818,7 +897,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 450.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Hog Deer": {
   "bronze": 32.53,
@@ -832,7 +913,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 120.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Iberian Mouflon": {
   "bronze": 73.424,
@@ -846,7 +929,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 190.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Iberian Wolf": {
   "bronze": 30.0,
@@ -860,7 +945,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 40.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Jackrabbit": {
   "bronze": 1.9,
@@ -889,7 +976,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Javan Rusa": {
   "bronze": 40.578,
@@ -931,7 +1020,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 50.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Magpie Goose": {
   "bronze": 1.4,
@@ -945,7 +1036,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 4.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Mallard": {
   "bronze": 7.2,
@@ -959,7 +1052,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 21.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Manitoban Elk": {
   "bronze": 61.007,
@@ -1001,7 +1096,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 320.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Mountain Goat": {
   "bronze": 37.021,
@@ -1015,7 +1113,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 115.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Mountain Hare": {
   "bronze": 2.0,
@@ -1029,7 +1129,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 6.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Mule Deer": {
   "bronze": 37.128,
@@ -1043,7 +1145,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 340.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Muntjac": {
   "bronze": 22.403,
@@ -1073,7 +1178,9 @@
   ],
   "display_name": "Siberian Musk Deer",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 276.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Nilgai": {
   "bronze": 61.832,
@@ -1160,7 +1267,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 245.5,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Pronghorn": {
   "bronze": null,
@@ -1173,7 +1282,9 @@
    "APS binary (triple_0x1C)",
    "TacMaps"
   ],
-  "note": "Sources agree on Diamond but differ on gold; values above are the APS-binary ones. TacMaps says silver=36.65, gold=77.42, diamond=108."
+  "note": "Sources agree on Diamond but differ on gold; values above are the APS-binary ones. TacMaps says silver=36.65, gold=77.42, diamond=108.",
+  "diamond_max": 105.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Puma": {
   "bronze": 30.0,
@@ -1187,7 +1298,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 40.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "RG Turkey": {
   "bronze": 3.0,
@@ -1202,7 +1315,9 @@
   ],
   "display_name": "Rio Grande Turkey",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 4.8,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "RM Elk": {
   "bronze": 91.137,
@@ -1217,7 +1332,9 @@
   ],
   "display_name": "Rocky Mountain Elk",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 520.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Raccoon": {
   "bronze": 3.0,
@@ -1232,7 +1349,9 @@
   ],
   "display_name": "Common Raccoon",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 10.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Raccoon Dog": {
   "bronze": 3.0,
@@ -1246,7 +1365,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 10.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Red Deer": {
   "bronze": 44.627,
@@ -1260,7 +1381,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 270.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Red Fox": {
   "bronze": 1.98,
@@ -1274,7 +1398,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 15.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Red Grouse": {
   "bronze": 52.5,
@@ -1303,7 +1430,9 @@
   ],
   "display_name": "Mountain Reindeer",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 470.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Rock Ptarmigan": {
   "bronze": 430.0,
@@ -1317,7 +1446,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 750.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Roe Deer": {
   "bronze": 29.386,
@@ -1331,7 +1462,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 95.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Ronda Ibex": {
   "bronze": 58.244,
@@ -1345,7 +1479,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 110.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Roosevelt Elk": {
   "bronze": 56.666,
@@ -1359,7 +1495,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 420.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "S-Striped Jackal": {
   "bronze": 13.228,
@@ -1374,7 +1512,9 @@
   ],
   "display_name": "Side-Striped Jackal",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 31.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "SA Tapir": {
   "bronze": 90.0,
@@ -1419,7 +1559,9 @@
   ],
   "display_name": "Saltwater Crocodile",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 1100.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Sambar": {
   "bronze": 39.775,
@@ -1433,7 +1575,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 180.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Scrub Hare": {
   "bronze": 1.5,
@@ -1447,7 +1591,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 5.8,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Sika Deer": {
   "bronze": 11.735,
@@ -1461,7 +1607,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 220.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Snow Goose": {
   "bronze": 2.5,
@@ -1518,7 +1666,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 116.6,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Stubble Quail": {
   "bronze": 90.0,
@@ -1532,7 +1682,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 250.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "T.Bean Goose": {
   "bronze": 1.9,
@@ -1562,7 +1714,9 @@
   ],
   "note": "Sources agree on Diamond but differ on gold; values above are the APS-binary ones. TacMaps says silver=61.23, gold=84.46, diamond=101.87.",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Taruca": {
   "bronze": 57.609,
@@ -1576,7 +1730,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Tibetan Fox": {
   "bronze": 2.5,
@@ -1678,7 +1834,9 @@
   ],
   "note": "Sources agree on Diamond but differ on gold; values above are the APS-binary ones. TacMaps says silver=24.6, gold=49.8, diamond=58.2.",
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 63.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Water Buffalo": {
   "bronze": 60.488,
@@ -1692,7 +1850,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 180.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Whitetail Deer": {
   "bronze": 71.181,
@@ -1706,7 +1866,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 275.5,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Wild Boar": {
   "bronze": 7.0,
@@ -1720,7 +1883,10 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 160.0,
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Wild Yak": {
   "bronze": 146.424,
@@ -1748,7 +1914,9 @@
    "TacMaps"
   ],
   "community_source": "https://github.com/Pure-Winter-hue/apc-pw/blob/8f297b5a9d36cfa826a18977dc4bd8c129bfc6ce/apc/config/animal_details.json",
-  "community_confidence": "COMMUNITY"
+  "community_confidence": "COMMUNITY",
+  "diamond_max": 810.0,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)"
  },
  "Wood Bison": {
   "bronze": 79.274,
@@ -1817,13 +1985,16 @@
   "level_max": 5,
   "level_great_one": 10,
   "confidence": "COMMUNITY",
-  "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+  "source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
   "sources": [
    "KillFarm Lite 2.2",
    "n3m3sis.fr PDF FR 08.2023"
   ],
   "display_name": "Scimitar Horned Oryx",
-  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/"
+  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
+  "great_one_level": 10,
+  "ceiling_source": "KillFarm Lite 2.2 data/especes.json (n3m3sis.fr PDF FR 08.2023)",
+  "note": "thresholds and max weight from KillFarm Lite 2.2 (data/especes.json, game files 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023; diamond ceiling (diamond_max) from the same file"
  },
  "Ankole Watusi": {
   "bronze": null,
@@ -1835,13 +2006,14 @@
   "level_max": 9,
   "level_great_one": null,
   "confidence": "COMMUNITY",
-  "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+  "source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
   "sources": [
    "KillFarm Lite 2.2",
    "n3m3sis.fr PDF FR 08.2023"
   ],
   "display_name": "Ankole Watusi",
-  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/"
+  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
+  "note": "thresholds and max weight from KillFarm Lite 2.2 (data/especes.json, game files 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023; diamond ceiling (diamond_max) from the same file"
  },
  "Pere David's Deer": {
   "bronze": null,
@@ -1853,12 +2025,13 @@
   "level_max": 5,
   "level_great_one": null,
   "confidence": "COMMUNITY",
-  "source": "KillFarm Lite 2.2 data/especes.json (game files, Texas update 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023",
+  "source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
   "sources": [
    "KillFarm Lite 2.2",
    "n3m3sis.fr PDF FR 08.2023"
   ],
   "display_name": "Pere David's Deer",
-  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/"
+  "community_source": "https://nicolashajker-cmd.github.io/killfarm-lite/",
+  "note": "thresholds and max weight from KillFarm Lite 2.2 (data/especes.json, game files 08/12/2026) cross-checked with n3m3sis.fr PDF FR 08.2023; diamond ceiling (diamond_max) from the same file"
  }
 }

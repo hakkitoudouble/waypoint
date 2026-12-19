@@ -316,7 +316,9 @@
     persistentNote: "",
     /* /api/ping: version, data dir, and where the save folder was found */
     app: null,
-    needsSetup: false
+    needsSetup: false,
+    /* /api/greatone: per-species harvest counters and the Great One streak */
+    greatone: null,
   };
 
   var PAL = {
@@ -1429,6 +1431,118 @@
         event.preventDefault();
         apply();
       }
+    });
+  }
+
+  /* ── Great One counter ────────────────────────────────────────────────────
+   * A small card above the animal list: pick the species being farmed, and it counts
+   * the harvests read from the save (hunting_log_adf), how many since the last Great
+   * One and how many in total. A harvest above the species' diamond ceiling is a GO
+   * automatically; the "It was a Great One" button covers the cases where the score
+   * does not tell, and "Undo" reverses the last action. All state lives server-side.
+   * ─────────────────────────────────────────────────────────────────────────── */
+
+  function greatoneSpeciesNames() {
+    var names = [];
+    var seen = Object.create(null);
+    if (state.species) {
+      for (var i = 0; i < state.species.length; i++) {
+        if (!seen[state.species[i].name]) {
+          seen[state.species[i].name] = true;
+          names.push(state.species[i].name);
+        }
+      }
+    }
+    var active = state.greatone && state.greatone.active;
+    if (active && !seen[active]) names.push(active);
+    return names;
+  }
+
+  function paintGreatOne() {
+    if (!els.goSpecies) return;
+    var data = state.greatone || { active: null, counters: {} };
+    var counters = data.counters || {};
+    var names = greatoneSpeciesNames();
+    /* rebuild the picker only when the roster changed, to keep the open dropdown */
+    var wanted = names.join("|");
+    if (els.goSpecies.getAttribute("data-roster") !== wanted) {
+      els.goSpecies.textContent = "";
+      for (var i = 0; i < names.length; i++) {
+        var option = document.createElement("option");
+        option.value = names[i];
+        option.textContent = names[i];
+        els.goSpecies.appendChild(option);
+      }
+      els.goSpecies.setAttribute("data-roster", wanted);
+      els.goSpecies.disabled = names.length === 0;
+    }
+    if (data.active && names.indexOf(data.active) >= 0) {
+      els.goSpecies.value = data.active;
+    } else if (!els.goSpecies.value && names.length) {
+      els.goSpecies.value = names[0];
+    }
+    els.goSince.textContent = String(counters.since_go || 0);
+    els.goCount.textContent = String(counters.count || 0);
+    els.goTotal.textContent = String(counters.go_total || 0);
+    var hint = "";
+    if (!data.active) {
+      hint = t("Pick a species and the harvests are counted from your save.");
+    } else if (data.go_ceiling) {
+      hint = t("A harvest above {score} is detected as a Great One.",
+               { score: num(data.go_ceiling, 1) });
+    } else {
+      hint = t("No diamond ceiling known for this species: mark the Great One by hand.");
+    }
+    els.goHint.textContent = hint;
+    els.goHint.hidden = false;
+  }
+
+  function loadGreatOne() {
+    return fetchJson("/api/greatone")
+      .then(function (payload) {
+        state.greatone = payload;
+        paintGreatOne();
+      })
+      .catch(function () {
+        state.greatone = null;
+        if (els.goHint) {
+          els.goHint.textContent = t("The counters are unavailable.");
+          els.goHint.hidden = false;
+        }
+      });
+  }
+
+  function bindGreatOne() {
+    if (!els.goPlus) return;
+
+    function act(body) {
+      return postJson("/api/greatone", body)
+        .then(function (payload) {
+          state.greatone = payload;
+          paintGreatOne();
+        })
+        .catch(function () {
+          if (els.goHint) {
+            els.goHint.textContent = t("That action failed.");
+            els.goHint.hidden = false;
+          }
+        });
+    }
+
+    els.goPlus.addEventListener("click", function () {
+      act({ action: "increment", species: state.greatone && state.greatone.active });
+    });
+    els.goMinus.addEventListener("click", function () {
+      act({ action: "decrement", species: state.greatone && state.greatone.active });
+    });
+    els.goMark.addEventListener("click", function () {
+      act({ action: "mark-go", species: state.greatone && state.greatone.active });
+    });
+    els.goUndo.addEventListener("click", function () {
+      act({ action: "undo", species: state.greatone && state.greatone.active });
+    });
+    els.goSpecies.addEventListener("change", function () {
+      act({ action: "start", species: els.goSpecies.value });
     });
   }
 
@@ -2570,6 +2684,15 @@
     els.saveDirApply = $("saveDirApply");
     els.saveDirError = $("saveDirError");
     els.saveDirSearched = $("saveDirSearched");
+    els.goSpecies = $("goSpecies");
+    els.goSince = $("goSince");
+    els.goCount = $("goCount");
+    els.goTotal = $("goTotal");
+    els.goPlus = $("goPlus");
+    els.goMinus = $("goMinus");
+    els.goMark = $("goMark");
+    els.goUndo = $("goUndo");
+    els.goHint = $("goHint");
     els.legend = $("legend");
 
     els.hourSlider = $("hourSlider");
@@ -2870,6 +2993,7 @@
     bindLayers();
     bindAlerts();
     bindSetup();
+    bindGreatOne();
     syncCompact();
     syncSortBar();
     resizeCanvas();
@@ -2959,6 +3083,9 @@
     applyMedalAvailability();
 
     setHeader();
+    /* The Great One counter is loaded after the population: the species picker is
+       built from the reserve's roster. */
+    loadGreatOne();
     /* Animal positions are never persisted in save data, so this note is a
        permanent explanation of why the map carries zones rather than animals —
        not an error state. */

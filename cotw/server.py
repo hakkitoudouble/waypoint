@@ -249,6 +249,13 @@ class Handler(BaseHTTPRequestHandler):
             if route == "/api/reserves":
                 self._send_json(self._list_reserves())
                 return
+            if route == "/api/greatone":
+                directory, _source = self._effective_save_dir()
+                counter = self._greatone_counter()
+                if directory is not None:
+                    counter.sync(directory)
+                self._send_json(counter.state())
+                return
             if route == "/api/radar":
                 self._send_json(self._radar_snapshot(query))
                 return
@@ -291,6 +298,32 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(payload, dict):
             payload = {}
 
+        if route == "/api/greatone":
+            counter = self._greatone_counter()
+            action = str(payload.get("action") or "")
+            species = payload.get("species")
+            species = str(species) if species else None
+            if action in ("start", "active") and species:
+                state = counter.set_active(species)
+            elif action == "increment":
+                state = counter.add_kill(species)
+            elif action == "decrement":
+                state = counter.decrement(species)
+            elif action == "mark-go":
+                state = counter.mark_go(species)
+            elif action == "undo":
+                state = counter.undo(species)
+            elif action == "reset":
+                state = counter.reset(species)
+            elif action == "sync":
+                directory, _source = self._effective_save_dir()
+                state = counter.sync(directory) if directory is not None else counter.state()
+            else:
+                self._send_json({"error": "invalid", "message": f"unknown action: {action}"},
+                                status=400)
+                return
+            self._send_json(state)
+            return
         if route == "/api/save-dir":
             # The interface's "where are my saves?" field. An empty path forgets the
             # custom folder and goes back to the automatic search.
@@ -337,6 +370,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # -- radar -----------------------------------------------------------
     _radar = None
+    _greatone = None
     _player: tuple[float, float] | None = None
     #: where the save folder came from: "argument" (--save-dir), "saved" (chosen in the
     #: interface once), "auto" (found automatically) or None when there is none
@@ -368,6 +402,15 @@ class Handler(BaseHTTPRequestHandler):
         if best is None:
             return None, "none"
         return best, "auto"
+
+    @classmethod
+    def _greatone_counter(cls):
+        """The Great One counters, one instance per server process (state in a file)."""
+        if cls._greatone is None:
+            from . import greatone as go_module
+
+            cls._greatone = go_module.GreatOneCounter()
+        return cls._greatone
 
     @classmethod
     def warm_radar(cls):

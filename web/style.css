@@ -2418,3 +2418,113 @@ html.i18n-pending body {
 .setup-card h3 {
   text-align: center;
 }
+
+/* ==========================================================================
+   Great One counter
+   A small card above the animal list: species picker, the streak since the last
+   Great One, the two totals, and the four actions.
+   ========================================================================== */
+
+.go-card {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.go-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.go-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.go-head select {
+  max-width: 58%;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.go-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.go-big {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.go-big b {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.go-big small,
+.go-stat span {
+  font-size: 0.62rem;
+  color: var(--faint);
+}
+
+.go-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.go-stat b {
+  font-size: 0.82rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.go-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.go-btn {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 0.68rem;
+}
+
+.go-mark {
+  color: var(--accent);
+}
+
+.go-hint {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: var(--faint);
+}
+
+.go-hint[hidden] {
+  display: none;
+}

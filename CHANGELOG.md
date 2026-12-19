@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.3 — 2026-12-08
+
+### Added
+
+- **Texas Hunting Reserve (slot 22)** — the reserve file the game wrote on 8 December
+  is recognised, with its 16 species: the three newcomers (Pere David's Deer, Ankole
+  Watusi, Scimitar Horned Oryx) and three alternate species codes for animals already
+  in the table (Feral Pig, Desert Bighorn Sheep, Whitetail Deer). Species were paired
+  by their score and weight distributions; the new species' diamond thresholds and
+  weights come from KillFarm Lite 2.2. The map image and the new species' icons are not
+  available yet — the interface draws a schematic grid and a placeholder icon until
+  they are.
+- **Great One counter** — a widget above the animal list. Pick the species you are
+  farming: every new harvest in your save is counted, the card shows the kills since
+  the last Great One, the harvested total and the Great Ones total. A harvest whose
+  score passes the species' diamond ceiling (`medal_thresholds.json` now carries that
+  ceiling for 79 species) is detected automatically; "It was a Great One" marks it by
+  hand when the score does not tell, "Undo" reverses the last action, and the state is
+  kept in `%LOCALAPPDATA%\Waypoint\greatone.json`. Counters survive an update.
+- `/api/greatone` (GET state, POST actions: start, increment, decrement, mark-go, undo,
+  reset, sync).
+- The console now prints the address to open and "keep this window open" — three users
+  read the black window as "the app only shows words".
+
+### Fixed
+
+- The source archive no longer carries a DLL (it was flagged by the host's scanner), and
+  the executable can be Authenticode-signed with `build.py --sign-pfx` (see
+  `SIGNING.md`; the plumbing is there, no certificate is included).
+
 ## 1.0.2 — 2026-11-06
 
 ### Fixed

@@ -67,6 +67,7 @@ def main() -> int:
         ("alerts watcher", [PY, "tools/verify_alerts.py"], {}, False),
         ("delta + history", [PY, "tools/verify_delta.py"], {}, False),
         ("save folder setup", [PY, "tools/verify_setup.py"], {}, False),
+        ("great one counter", [PY, "tools/verify_greatone.py"], {}, False),
         ("HTTP endpoints", [PY, "tools/verify_endpoints.py"], {}, True),
         ("radar discovery", [PY, "tools/verify_radar_discovery.py"], {}, True),
         ("web UI wiring", [PY, "tools/check_ui.py"], {}, False),

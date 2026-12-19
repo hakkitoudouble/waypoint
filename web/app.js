@@ -3916,6 +3916,9 @@
   function bindAlerts() {
     pollAlerts();
     window.setInterval(pollAlerts, ALERT_POLL_MS);
+    /* harvests are written to the save while playing: refresh the Great One counters
+       on the same cadence, so a new kill shows up without reloading the page */
+    window.setInterval(function () { loadGreatOne(); }, Math.max(ALERT_POLL_MS, 10000));
     if (els.alertClose) {
       els.alertClose.addEventListener("click", function () {
         els.alertToast.hidden = true;

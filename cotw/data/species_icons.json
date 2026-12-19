@@ -2,7 +2,7 @@
  "_meta": {
   "note": "species name -> real icon filename in web/assets/icons/",
   "source": "AnimalPopulationScanner/data/Icons",
-  "mapped": 125,
+  "mapped": 128,
   "fallback": "Placeholder.png"
  },
  "icons": {
@@ -128,9 +128,9 @@
   "Woodcock": "Woodcock_frame.png",
   "Woolly Hare": "WoollyHare_frame.png",
   "???": "Placeholder.png",
-  "Green-Winged Teal": "Placeholder.png",
-  "RM Elk": "Placeholder.png",
-  "Rock Ptarmigan": "Placeholder.png",
+  "Green-Winged Teal": "EurasianTeal_frame.png",
+  "RM Elk": "Rooseveltelk_frame.png",
+  "Rock Ptarmigan": "WillowPtarmigan_frame.png",
   "Scimitar Horned Oryx": "Placeholder.png",
   "Ankole Watusi": "Placeholder.png",
   "Pere David's Deer": "Placeholder.png"

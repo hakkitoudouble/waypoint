@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.7 — 2026-12-19
+
+### Added
+
+- **The Great One card shows the species' icon.** The framed 52 px icon of the species
+  currently selected in the card sits left of the streak number, follows the picker and
+  hides gracefully when no icon is available.
+
+### Fixed
+
+- **Species icon mapping.** `RM Elk` showed the placeholder although a real icon exists:
+  the scanner's own record maps Rocky Mountain Elk to the Roosevelt Elk icon
+  (`Rooseveltelk_frame.png`); same miss fixed for Green-Winged Teal
+  (`EurasianTeal_frame.png`) and Rock Ptarmigan (`WillowPtarmigan_frame.png`).
+- **Ankole Watusi, Pere David's Deer and Scimitar Horned Oryx still use the placeholder:**
+  no small medallion icon exists for them — not in the game archives (only large
+  `textures/ui/wildlife/codex_<key>.ddsc` illustrations, 548–572 × 272 px), nor in
+  KillFarm Lite 2.2, AnimalRadar or the post-Texas Population Scanner 0.1.9.
+  `notes/texas.md` lists the codex asset paths and everything that was ruled out.
+
 ## 1.0.6 — 2026-12-19
 
 ### Fixed

@@ -76,3 +76,48 @@ state in `%LOCALAPPDATA%\Waypoint\greatone.json`, expose it through a small endp
 a sidebar widget ("kills", "since last GO", "GO total", +1 / undo / "was a Great One"),
 and detect a Great One either automatically when the score exceeds the species' diamond
 max / GO level, or by the user's mark.
+
+## Species icons — what exists and where (2026-12-19)
+
+The 80x80 RGBA medallions in `web/assets/icons/` are the Animal Population Scanner
+1.2.15.1 `data/Icons/*_frame.png` set (122 files, incl. `Placeholder.png`). KillFarm
+Lite 2.2 ships the same 120 old medallions and no new-species ones. The Texas species
+icons added on 2026-12-08 are therefore **not** available locally as 80x80 medallions.
+
+Mapping fixes (`cotw/data/species_icons.json`):
+
+* `RM Elk` -> `Rooseveltelk_frame.png`. Not a missing asset: the scanner's own record
+  for `RM Elk` (stringId 96) points at `data/Icons/Rooseveltelk_frame.png`, shared with
+  `Roosevelt Elk` (stringId 106). `species_stats.json` already carries that path.
+* Same mapping-only miss fixed for `Green-Winged Teal` ->
+  `EurasianTeal_frame.png` and `Rock Ptarmigan` -> `WillowPtarmigan_frame.png` (the
+  scanner records `data/Icons/EurasianTeal_frame.png` and
+  `data/Icons/WillowPtarmigan_frame.png` respectively).
+* `_meta.mapped` now counts the 128 mapping entries (it was 125, stale after the three
+  Texas keys were appended).
+
+The game does have **large codex scene illustrations** for all four (the
+`animal_icon` column of the wildlife UI table, `game75.arc` @ 0x8A64000); they are
+15:8-ish landscape paintings, not medallions, so they were not used. Paths are lowercase
+with forward slashes for the `.tab` hash:
+`textures/ui/wildlife/codex_<key>.ddsc`, all in **game81.arc**, AVTX/DXGI BC1 (71),
+1 mip, 128-byte header:
+
+| species | key | hashname | game81.arc offset | bytes | size |
+|---|---|---|---|---|---|
+| Ankole Watusi | `ankolewatusi` | 0xBDA5BE7E | 868614144 (0x33C60000) | 77920 | 572x272 |
+| Pere David's Deer | `peredavidsdeer` | 0xF021B293 | 875868160 | 74656 | 548x272 |
+| Scimitar Horned Oryx | `scimitarhornedoryx` | 0x727E04EE | 877793280 | 74656 | 548x272 |
+| RM Elk | `rockymountainelk` | 0x1D2E05BE | 877203456 (0x34491000) | 99984 | 632x316 |
+
+Searched and ruled out: the whole 151-pair `.tab` hash space for `data/icons/…`,
+`textures/ui/…` and `textures/ui/wildlife/…` name patterns (`_frame`, `_icon`,
+`animal_icon`, etc.); all `.arc` ASCII strings for `_frame`/icon asset paths (only
+`codex_*` exists under `wildlife/`); small AVTX textures in game81 (48–200 px: 128x128
+trophy **plaques**, no animal heads) and game79 (small HUD/helper glyphs, noise textures
+and fur/camo swatches, no animal heads). The other
+local Texas-aware sources (KillFarm Lite 2.2, AnimalRadar) carry no new medallions.
+
+Remaining placeholders: `???`, `Ankole Watusi`, `Pere David's Deer`,
+`Scimitar Horned Oryx` (and those three also keep `data/Icons/Unknown.png` in
+`species_stats.json`). No artwork was invented.

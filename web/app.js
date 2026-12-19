@@ -1476,6 +1476,27 @@
     return names;
   }
 
+  /* The hero icon is decorative and follows the species shown in the picker:
+     state.iconByName already holds the icon URL the population payload gave that
+     species. No icon for the species, or a file that fails to load, hides the whole
+     tile instead of leaving a broken-image glyph. Repainting the counters with the
+     same species never touches the image, so the count actions cannot flicker it. */
+  function paintGreatOneIcon(name) {
+    var wrap = els.goIcon;
+    var img = els.goIconImg;
+    if (!wrap || !img) return;
+    var src = name ? state.iconByName[name] : null;
+    if (!src) {
+      wrap.hidden = true;
+      return;
+    }
+    if (img.getAttribute("src") !== src) {
+      delete img.dataset.failed;
+      img.src = src;
+    }
+    wrap.hidden = img.dataset.failed === "1";
+  }
+
   function paintGreatOne() {
     if (!els.goSpecies) return;
     var data = state.greatone || { active: null, counters: {} };
@@ -1499,6 +1520,7 @@
     } else if (!els.goSpecies.value && names.length) {
       els.goSpecies.value = names[0];
     }
+    paintGreatOneIcon(els.goSpecies.value);
     els.goSince.textContent = String(counters.since_go || 0);
     els.goCount.textContent = String(counters.count || 0);
     els.goTotal.textContent = String(counters.go_total || 0);
@@ -1583,6 +1605,15 @@
 
   function bindGreatOne() {
     if (!els.goPlus) return;
+
+    /* A failed load hides the icon tile. The flag is cleared when the picker
+       switches to another icon, so only the broken file is affected. */
+    if (els.goIconImg) {
+      els.goIconImg.addEventListener("error", function () {
+        els.goIconImg.dataset.failed = "1";
+        if (els.goIcon) els.goIcon.hidden = true;
+      });
+    }
 
     function act(body) {
       return postJson("/api/greatone", body)
@@ -2755,6 +2786,8 @@
     els.goGrades = $("goGrades");
     els.goCard = $("goCard");
     els.goBadge = $("goBadge");
+    els.goIcon = $("goIcon");
+    els.goIconImg = $("goIconImg");
     els.legend = $("legend");
 
     els.hourSlider = $("hourSlider");

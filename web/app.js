@@ -3334,7 +3334,15 @@
 
     var meta;
     if (live.error) {
-      meta = t("not available — {error}", { error: live.error });
+      var rawError = String(live.error);
+      var explained = rawError;
+      if (/OpenProcess denied/i.test(rawError)) {
+        /* the game runs elevated (or a security tool blocks the memory read) */
+        explained = t("Windows refused access to the game — run Waypoint as administrator, or check your antivirus.");
+      } else if (/game not running/i.test(rawError)) {
+        explained = t("the game is not running.");
+      }
+      meta = t("not available — {error}", { error: explained });
     } else if (live.discovering && !live.count) {
       /* The first sweep over the entity pools takes ~10 s: say so instead of a bare 0. */
       meta = t("looking for the animals around you…");

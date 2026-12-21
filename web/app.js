@@ -3338,7 +3338,7 @@
       var explained = rawError;
       if (/OpenProcess denied/i.test(rawError)) {
         /* the game runs elevated (or a security tool blocks the memory read) */
-        explained = t("Windows refused access to the game — run Waypoint as administrator, or check your antivirus.");
+        explained = t("Windows refused access to the game — run Waypoint with the same rights as the game (as administrator), or launch the game without elevation.");
       } else if (/game not running/i.test(rawError)) {
         explained = t("the game is not running.");
       }

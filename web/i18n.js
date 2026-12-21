@@ -362,8 +362,8 @@
 
       /* live card */
       "not available — {error}": "indisponible — {error}",
-      "Windows refused access to the game — run Waypoint as administrator, or check your antivirus.":
-        "Windows a refusé l'accès au jeu — lance Waypoint en tant qu'administrateur, ou vérifie ton antivirus.",
+      "Windows refused access to the game — run Waypoint with the same rights as the game (as administrator), or launch the game without elevation.":
+        "Windows a refusé l'accès au jeu — lance Waypoint avec les mêmes droits que le jeu (en administrateur), ou lance le jeu sans élévation.",
       "the game is not running.": "le jeu n'est pas lancé.",
       "you {x}, {z}": "vous {x}, {z}",
       "within {r} m": "dans un rayon de {r}" + NNBSP + "m",
